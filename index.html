@@ -1,0 +1,556 @@
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight, BookOpen, Calendar, Video, FileText, Users, Wallet, Heart } from 'lucide-react';
+
+const EbookBoasVindas = () => {
+  const [currentPage, setCurrentPage] = useState(0);
+
+  const pages = [
+    // Capa
+    {
+      type: 'cover',
+      content: (
+        <div className="h-full flex flex-col items-center justify-center bg-gradient-to-br from-blue-600 via-cyan-500 to-blue-400 text-white p-12">
+          <div className="text-center space-y-8">
+            <div className="mb-4">
+              <img 
+                src="https://i.ibb.co/d6n3RRk/unisaude-branca.png" 
+                alt="Unisaude Educacional" 
+                className="w-48 h-auto mx-auto"
+              />
+            </div>
+            <div className="h-px w-32 bg-white/30 mx-auto"></div>
+            <h1 className="text-5xl font-bold leading-tight">
+              Bem-vindo(a) à<br />Pós-Graduação em<br />Atividades Aquáticas
+            </h1>
+            <div className="text-2xl font-light">Turma 06</div>
+          </div>
+        </div>
+      )
+    },
+    
+    // Página 1 - Mensagem de boas-vindas
+    {
+      type: 'content',
+      icon: Heart,
+      title: 'Sua Jornada Começa Aqui',
+      content: (
+        <div className="space-y-6">
+          <p className="text-lg leading-relaxed text-gray-700">
+            Você está oficialmente começando uma jornada que vai ampliar sua visão, fortalecer sua prática e te aproximar de profissionais que respiram atividades aquáticas todos os dias.
+          </p>
+          <p className="text-lg leading-relaxed text-gray-700">
+            Aqui, cada aula, cada conversa e cada troca foi pensada para que você se sinta <span className="font-semibold text-blue-600">pertencente, apoiado(a) e motivado(a)</span> a evoluir.
+          </p>
+          <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg">
+            <p className="text-gray-800">
+              A Unisaude Educacional acredita no ensino <span className="font-semibold">acessível, organizado, humano e conectado</span>. Este material é seu guia inicial: acolhe, orienta e deixa tudo no lugar certo para você começar com segurança.
+            </p>
+          </div>
+        </div>
+      )
+    },
+
+    // Página 2 - Como funciona
+    {
+      type: 'content',
+      icon: Video,
+      title: 'Como Funciona Nossa Pós',
+      content: (
+        <div className="space-y-6">
+          <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-6 rounded-lg">
+            <h3 className="font-bold text-xl text-blue-900 mb-4">Aulas ao Vivo</h3>
+            <p className="text-gray-700 leading-relaxed">
+              Todas as aulas acontecem ao vivo pelo <span className="font-semibold">Google Meet</span>, garantindo interação de verdade com os professores. Caso seja necessário trocar a plataforma (como Zoom ou Teams), você será avisado com antecedência. O ponto central continua sendo o mesmo: manter a experiência mais interativa e entregar a melhor transmissão possível para você.
+            </p>
+          </div>
+          
+          <div className="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-lg">
+            <h3 className="font-bold text-xl text-blue-900 mb-4">Tranquilidade com Organização</h3>
+            <p className="text-gray-700 leading-relaxed mb-3">
+              As gravações das aulas ficam disponíveis na plataforma por <span className="font-semibold">2 anos</span>, para você revisar o conteúdo sempre que precisar. Caso aconteça uma falta pontual, é possível regularizar com um resumo da aula, mantendo seu acompanhamento em dia.
+            </p>
+            <p className="text-gray-700 leading-relaxed">
+              No <span className="font-semibold">Módulo 1</span>, você encontra orientações, calendário e todos os documentos institucionais que ajudam a manter sua jornada de estudos organizada e fluindo do jeito certo.
+            </p>
+          </div>
+
+          <div className="bg-blue-600 text-white p-6 rounded-lg">
+            <p className="text-lg font-medium">
+              ✨ O curso foi totalmente desenhado para ser claro e simples de navegar. Você não precisa usar Drive, pastas perdidas ou links soltos: <span className="font-bold">tudo está centralizado na plataforma</span>.
+            </p>
+          </div>
+        </div>
+      )
+    },
+
+    // Página 3 - Onde encontrar tudo
+    {
+      type: 'content',
+      icon: FileText,
+      title: 'Onde Encontrar Tudo',
+      content: (
+        <div className="space-y-6">
+          <div className="border-2 border-blue-200 rounded-lg overflow-hidden">
+            <div className="bg-blue-600 text-white p-4">
+              <h3 className="font-bold text-xl">📁 Módulo 1</h3>
+            </div>
+            <div className="p-6 bg-white">
+              <ul className="space-y-2 text-gray-700">
+                <li className="flex items-start">
+                  <span className="text-blue-500 mr-2">•</span>
+                  Calendário atualizado
+                </li>
+                <li className="flex items-start">
+                  <span className="text-blue-500 mr-2">•</span>
+                  Documentos oficiais
+                </li>
+                <li className="flex items-start">
+                  <span className="text-blue-500 mr-2">•</span>
+                  Orientações completas
+                </li>
+                <li className="flex items-start">
+                  <span className="text-blue-500 mr-2">•</span>
+                  Modelo de resumo
+                </li>
+                <li className="flex items-start">
+                  <span className="text-blue-500 mr-2">•</span>
+                  Informações sobre vivência prática
+                </li>
+                <li className="flex items-start">
+                  <span className="text-blue-500 mr-2">•</span>
+                  Procedimentos administrativos
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-2 border-cyan-200 rounded-lg overflow-hidden">
+            <div className="bg-cyan-600 text-white p-4">
+              <h3 className="font-bold text-xl">📎 Aba "Anexos" de Cada Aula</h3>
+            </div>
+            <div className="p-6 bg-white">
+              <ul className="space-y-2 text-gray-700">
+                <li className="flex items-start">
+                  <span className="text-cyan-500 mr-2">•</span>
+                  Slides e PDFs
+                </li>
+                <li className="flex items-start">
+                  <span className="text-cyan-500 mr-2">•</span>
+                  Artigos e materiais de apoio
+                </li>
+                <li className="flex items-start">
+                  <span className="text-cyan-500 mr-2">•</span>
+                  Tarefas da aula
+                </li>
+                <li className="flex items-start">
+                  <span className="text-cyan-500 mr-2">•</span>
+                  Conteúdos enviados pelo professor
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <p className="text-center text-lg font-medium text-gray-600 pt-4">
+            Simples, direto e organizado. 🎯
+          </p>
+        </div>
+      )
+    },
+
+    // Página 4 - Materiais e tarefas
+    {
+      type: 'content',
+      icon: FileText,
+      title: 'Materiais, Resumos e Tarefas',
+      content: (
+        <div className="space-y-6">
+          <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-lg">
+            <p className="text-gray-800 font-medium">
+              Cada módulo tem uma tarefa objetiva de <span className="font-bold text-amber-700">5 questões</span>. Você terá <span className="font-bold text-amber-700">7 dias</span> para fazer.
+            </p>
+          </div>
+
+          <div className="bg-white border-2 border-gray-200 rounded-lg p-6">
+            <h3 className="font-bold text-xl text-gray-900 mb-4">Se você faltar:</h3>
+            <ol className="space-y-3 text-gray-700">
+              <li className="flex items-start">
+                <span className="bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center mr-3 flex-shrink-0 font-bold">1</span>
+                <span className="pt-0.5">Assistir à gravação</span>
+              </li>
+              <li className="flex items-start">
+                <span className="bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center mr-3 flex-shrink-0 font-bold">2</span>
+                <span className="pt-0.5">Ler o material de apoio</span>
+              </li>
+              <li className="flex items-start">
+                <span className="bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center mr-3 flex-shrink-0 font-bold">3</span>
+                <span className="pt-0.5">Fazer a tarefa</span>
+              </li>
+              <li className="flex items-start">
+                <span className="bg-blue-600 text-white rounded-full w-7 h-7 flex items-center justify-center mr-3 flex-shrink-0 font-bold">4</span>
+                <span className="pt-0.5">Enviar o resumo</span>
+              </li>
+            </ol>
+          </div>
+
+          <div className="bg-blue-50 rounded-lg p-6">
+            <h3 className="font-bold text-lg text-blue-900 mb-3">📤 Como enviar o resumo:</h3>
+            <ul className="space-y-2 text-gray-700">
+              <li className="flex items-start">
+                <span className="text-blue-500 mr-2">→</span>
+                Pelo WhatsApp da Fernanda, ou
+              </li>
+              <li className="flex items-start">
+                <span className="text-blue-500 mr-2">→</span>
+                Pelo formulário no Módulo 1
+              </li>
+            </ul>
+          </div>
+        </div>
+      )
+    },
+
+    // Página 5 - Vivência prática
+    {
+      type: 'content',
+      icon: Users,
+      title: 'Vivência Prática (60h)',
+      content: (
+        <div className="space-y-6">
+          <div className="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-lg">
+            <p className="text-lg text-gray-800">
+              A vivência prática <span className="font-bold text-purple-700">substitui o TCC tradicional</span>.
+            </p>
+          </div>
+
+          <div className="bg-white border-2 border-purple-200 rounded-lg p-6">
+            <h3 className="font-bold text-xl text-gray-900 mb-4">Você terá 60 horas para registrar:</h3>
+            <ul className="space-y-3 text-gray-700">
+              <li className="flex items-start">
+                <span className="text-purple-500 mr-2 text-xl">🏊</span>
+                Observar aulas de outros professores
+              </li>
+              <li className="flex items-start">
+                <span className="text-purple-500 mr-2 text-xl">🏆</span>
+                Participar de competições
+              </li>
+              <li className="flex items-start">
+                <span className="text-purple-500 mr-2 text-xl">📅</span>
+                Acompanhar eventos
+              </li>
+              <li className="flex items-start">
+                <span className="text-purple-500 mr-2 text-xl">📚</span>
+                Realizar cursos presenciais durante a pós
+              </li>
+              <li className="flex items-start">
+                <span className="text-purple-500 mr-2 text-xl">🏢</span>
+                Observar gestão e coordenação de espaços aquáticos
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg">
+            <h3 className="font-bold text-red-900 mb-3">⚠️ Regras importantes:</h3>
+            <ul className="space-y-2 text-gray-700">
+              <li className="flex items-start">
+                <span className="text-red-500 mr-2">✗</span>
+                Não vale relatório sobre sua própria aula
+              </li>
+              <li className="flex items-start">
+                <span className="text-red-500 mr-2">•</span>
+                Máximo 10h por relatório
+              </li>
+              <li className="flex items-start">
+                <span className="text-red-500 mr-2">•</span>
+                Máximo 15h por semana
+              </li>
+              <li className="flex items-start">
+                <span className="text-red-500 mr-2">•</span>
+                Modelo disponível no Módulo 1
+              </li>
+              <li className="flex items-start">
+                <span className="text-red-500 mr-2">•</span>
+                Enviar todos em PDF até 60 dias após a última aula
+              </li>
+            </ul>
+          </div>
+        </div>
+      )
+    },
+
+    // Página 6 - Frequência
+    {
+      type: 'content',
+      icon: Calendar,
+      title: 'Frequência e Presença',
+      content: (
+        <div className="space-y-6">
+          <div className="bg-green-50 border-2 border-green-300 rounded-lg p-6">
+            <h3 className="font-bold text-xl text-green-900 mb-4">✓ Como registramos sua presença:</h3>
+            <ul className="space-y-3 text-gray-700">
+              <li className="flex items-start">
+                <span className="text-green-600 mr-2">✓</span>
+                Formulário da manhã
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-600 mr-2">✓</span>
+                Formulário da tarde
+              </li>
+              <li className="flex items-start">
+                <span className="text-green-600 mr-2">✓</span>
+                Tempo de participação exibido no Meet
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-blue-600 text-white rounded-lg p-6">
+            <p className="text-lg font-medium">
+              É permitido faltar até <span className="font-bold text-2xl">25%</span> das aulas
+            </p>
+          </div>
+
+          <div className="bg-white border-2 border-blue-200 rounded-lg p-6">
+            <h3 className="font-bold text-xl text-gray-900 mb-4">Como abonar faltas:</h3>
+            <p className="text-gray-700 mb-4">Dentro de <span className="font-bold text-blue-600">7 dias</span>, você precisa:</p>
+            <ul className="space-y-2 text-gray-700">
+              <li className="flex items-start">
+                <span className="text-blue-500 mr-2">✓</span>
+                Assistir à gravação
+              </li>
+              <li className="flex items-start">
+                <span className="text-blue-500 mr-2">✓</span>
+                Ler o material
+              </li>
+              <li className="flex items-start">
+                <span className="text-blue-500 mr-2">✓</span>
+                Fazer a tarefa
+              </li>
+              <li className="flex items-start">
+                <span className="text-blue-500 mr-2">✓</span>
+                Enviar o resumo
+              </li>
+            </ul>
+          </div>
+        </div>
+      )
+    },
+
+    // Página 7 - Professores e pagamentos
+    {
+      type: 'content',
+      icon: Users,
+      title: 'Professores e Pagamentos',
+      content: (
+        <div className="space-y-6">
+          <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-lg">
+            <h3 className="font-bold text-xl text-indigo-900 mb-3">👨‍🏫 Professores e Disciplinas</h3>
+            <p className="text-gray-700 leading-relaxed">
+              Toda a programação — com módulos, docentes, datas e cargas horárias — estará no <span className="font-semibold">calendário da plataforma</span>, atualizado em tempo real.
+            </p>
+          </div>
+
+          <div className="bg-white border-2 border-green-300 rounded-lg overflow-hidden">
+            <div className="bg-green-600 text-white p-4 flex items-center">
+              <Wallet className="mr-3" />
+              <h3 className="font-bold text-xl">Pagamentos</h3>
+            </div>
+            <div className="p-6">
+              <ul className="space-y-3 text-gray-700">
+                <li className="flex items-start">
+                  <span className="text-green-500 mr-2 text-xl">💳</span>
+                  O link é enviado por e-mail
+                </li>
+                <li className="flex items-start">
+                  <span className="text-green-500 mr-2 text-xl">📅</span>
+                  Vencimento no dia 10
+                </li>
+                <li className="flex items-start">
+                  <span className="text-green-500 mr-2 text-xl">💬</span>
+                  Em caso de dúvida, fale com Fernanda
+                </li>
+              </ul>
+              <p className="text-center font-medium text-gray-600 mt-6">
+                Simples assim. ✨
+              </p>
+            </div>
+          </div>
+        </div>
+      )
+    },
+
+    // Página 8 - Equipe de suporte
+    {
+      type: 'content',
+      icon: Heart,
+      title: 'Estamos com Você',
+      content: (
+        <div className="space-y-6">
+          <p className="text-lg text-gray-700 text-center mb-8">
+            Qualquer coisa que você precisar:
+          </p>
+
+          <div className="grid gap-4">
+            <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-lg p-6">
+              <h3 className="font-bold text-xl mb-2">📚 Suporte Acadêmico</h3>
+              <p className="text-blue-50">Prof. Fabrízio Di Masi</p>
+            </div>
+
+            <div className="bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg p-6">
+              <h3 className="font-bold text-xl mb-2">💼 Administrativo/Financeiro</h3>
+              <p className="text-green-50">Fernanda Santaguida</p>
+            </div>
+
+            <div className="bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-lg p-6">
+              <h3 className="font-bold text-xl mb-2">💻 Plataforma e Organização Digital</h3>
+              <p className="text-purple-50">Anna Beatriz</p>
+              <p className="text-sm text-purple-100 mt-2">Gravações, anexos e suporte técnico</p>
+            </div>
+          </div>
+
+          <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-lg mt-8">
+            <p className="text-lg font-medium text-gray-800 text-center">
+              Ninguém faz essa pós sozinho(a).<br />
+              <span className="text-yellow-700">A gente realmente acompanha você.</span>
+            </p>
+          </div>
+        </div>
+      )
+    },
+
+    // Página 9 - Mensagem final
+    {
+      type: 'content',
+      icon: Heart,
+      title: 'Você Está Começando Algo Importante',
+      content: (
+        <div className="space-y-8">
+          <div className="bg-gradient-to-br from-blue-50 via-cyan-50 to-blue-50 p-8 rounded-lg">
+            <p className="text-lg leading-relaxed text-gray-800 text-center">
+              A <span className="font-bold text-blue-700">Turma 06</span> carrega histórias, experiências e expectativas diferentes, mas um propósito em comum:
+            </p>
+            <p className="text-2xl font-bold text-blue-600 text-center mt-4">
+              Evoluir no meio líquido com consciência, técnica e responsabilidade.
+            </p>
+          </div>
+
+          <div className="text-center space-y-4">
+            <div className="inline-block p-4 bg-blue-100 rounded-full">
+              <Heart className="w-12 h-12 text-blue-600" fill="currentColor" />
+            </div>
+            <p className="text-xl text-gray-700">
+              Aproveite cada etapa.
+            </p>
+            <p className="text-lg text-gray-600">
+              Este material é seu ponto de partida — e nós estamos ao seu lado para o que você precisar.
+            </p>
+          </div>
+
+          <div className="bg-blue-600 text-white p-8 rounded-lg text-center">
+            <p className="text-2xl font-bold mb-2">Bem-vindo(a) à Turma 06!</p>
+            <p className="text-blue-100">Sua jornada aquática começa agora. 🌊</p>
+          </div>
+
+          <div className="flex justify-center mt-8">
+            <img 
+              src="https://i.ibb.co/NnVSq4h/unisaude-vertical.png" 
+              alt="Unisaude Educacional" 
+              className="w-40 h-auto"
+            />
+          </div>
+        </div>
+      )
+    }
+  ];
+
+  const goToNextPage = () => {
+    if (currentPage < pages.length - 1) {
+      setCurrentPage(currentPage + 1);
+    }
+  };
+
+  const goToPrevPage = () => {
+    if (currentPage > 0) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
+  const currentPageData = pages[currentPage];
+  const Icon = currentPageData.icon;
+
+  return (
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+      <div className="w-full max-w-4xl">
+        {/* Ebook Container */}
+        <div className="bg-white rounded-lg shadow-2xl overflow-hidden">
+          {/* Page Content */}
+          <div className="min-h-[600px] relative">
+            {currentPageData.type === 'cover' ? (
+              currentPageData.content
+            ) : (
+              <div className="p-12">
+                <div className="flex items-center mb-8">
+                  {Icon && (
+                    <div className="bg-blue-100 p-3 rounded-lg mr-4">
+                      <Icon className="w-8 h-8 text-blue-600" />
+                    </div>
+                  )}
+                  <h2 className="text-3xl font-bold text-gray-900">
+                    {currentPageData.title}
+                  </h2>
+                </div>
+                {currentPageData.content}
+              </div>
+            )}
+          </div>
+
+          {/* Navigation */}
+          <div className="bg-gray-50 border-t border-gray-200 px-8 py-4 flex items-center justify-between">
+            <button
+              onClick={goToPrevPage}
+              disabled={currentPage === 0}
+              className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
+            >
+              <ChevronLeft className="w-5 h-5 mr-1" />
+              Anterior
+            </button>
+
+            <div className="flex items-center space-x-2">
+              <span className="text-sm font-medium text-gray-600">
+                Página {currentPage + 1} de {pages.length}
+              </span>
+            </div>
+
+            <button
+              onClick={goToNextPage}
+              disabled={currentPage === pages.length - 1}
+              className="flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
+            >
+              Próxima
+              <ChevronRight className="w-5 h-5 ml-1" />
+            </button>
+          </div>
+
+          {/* Progress Bar */}
+          <div className="h-1 bg-gray-200">
+            <div
+              className="h-full bg-blue-600 transition-all duration-300"
+              style={{ width: `${((currentPage + 1) / pages.length) * 100}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="text-center mt-6 flex items-center justify-center space-x-4">
+          <img 
+            src="https://i.ibb.co/Z1zHbQc/unisaude-horizontal.png" 
+            alt="Unisaude Educacional" 
+            className="h-8 w-auto"
+          />
+          <span className="text-gray-400">•</span>
+          <span className="text-gray-600 text-sm">Pós-Graduação em Atividades Aquáticas • Turma 06</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default EbookBoasVindas;
